@@ -1,0 +1,46 @@
+---
+// Ficha interactiva: intensidad frente a un motivo externo (modelo ilustrativo, no una medida).
+---
+<section class="ficha" aria-labelledby="ficha-titulo">
+	<h3 id="ficha-titulo">Ficha: umbral de lactato y umbral mental</h3>
+	<label>Intensidad del esfuerzo (% del umbral de lactato)
+		<input id="f-int" type="range" min="70" max="130" value="95" />
+		<output id="f-int-v">95 %</output>
+	</label>
+	<label>Valor del motivo para seguir
+		<input id="f-mot" type="range" min="0" max="100" value="30" />
+		<output id="f-mot-v">30</output>
+	</label>
+	<p id="f-fis"></p>
+	<p id="f-men"></p>
+	<p class="nota">Modelo ilustrativo para entender la analogía; no mide a ninguna persona.</p>
+</section>
+<script>
+	const $ = (id: string) => document.getElementById(id) as HTMLElement;
+	const int = $('f-int') as HTMLInputElement, mot = $('f-mot') as HTMLInputElement;
+	function actualizar() {
+		const i = +int.value, m = +mot.value;
+		$('f-int-v').textContent = i + ' %';
+		$('f-mot-v').textContent = String(m);
+		$('f-fis').textContent = i <= 100
+			? 'Fisiología: por debajo del umbral el lactato se mantiene estable y el esfuerzo es sostenible.'
+			: 'Fisiología: por encima del umbral el lactato se acumula y el esfuerzo solo se sostiene un tiempo limitado.';
+		const dificultad = i - 100;
+		$('f-men').textContent = dificultad <= 0
+			? 'Mente: el esfuerzo percibido es llevadero; el umbral mental apenas entra en juego.'
+			: m > dificultad * 3
+				? 'Mente: el motivo pesa más que la incomodidad, así que se tolera más tiempo antes de parar.'
+				: 'Mente: la incomodidad supera al motivo, y es probable que se decida frenar pronto.';
+	}
+	int.addEventListener('input', actualizar);
+	mot.addEventListener('input', actualizar);
+	actualizar();
+</script>
+<style>
+	.ficha { border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+	.ficha h3 { margin-top: 0; }
+	label { display: block; margin: 0.75rem 0; }
+	input[type='range'] { width: 100%; }
+	output { font-weight: 600; }
+	.nota { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+</style>
